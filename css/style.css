@@ -196,7 +196,7 @@ body {
 }
 
 /* ----------------------------------------------
-   PROJEKTEK SZEKCIÓ (Animált)
+   PROJEKTEK SZEKCIÓ (Animált & Flexbox Döntés)
 ------------------------------------------------- */
 .projects {
     margin-top: 3rem;
@@ -224,10 +224,17 @@ body {
     border: 1px solid var(--border-light);
     border-radius: 28px;
     padding: 1.8rem;
-    transition: var(--transition);
+    
+    /* Flexbox a kártya elemeinek függőleges elrendezéséhez */
+    display: flex;
+    flex-direction: column;
+    
     opacity: 0;
     transform: translateY(30px);
-    transition: opacity 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    transition: opacity 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1), 
+                transform 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1),
+                border-color 0.4s ease,
+                box-shadow 0.4s ease;
 }
 
 .project-card.show {
@@ -247,6 +254,12 @@ body {
     margin-bottom: 1.2rem;
 }
 
+.project-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Kitölti a kártyán belüli helyet */
+}
+
 .project-content h3 {
     font-size: 1.35rem;
     font-weight: 600;
@@ -258,6 +271,7 @@ body {
     color: var(--text-secondary);
     font-size: 0.9rem;
     margin-bottom: 1.2rem;
+    flex-grow: 1; /* Biztosítja a szöveg alatti egyenletes térkitöltést */
 }
 
 .project-meta {
@@ -266,6 +280,10 @@ body {
     align-items: center;
     flex-wrap: wrap;
     gap: 0.8rem;
+    
+    /* Auto margó: mindig a kártya legalsó éléhez húzza a tartalmat */
+    margin-top: auto; 
+    padding-top: 0.5rem;
 }
 
 .badge {
@@ -301,6 +319,7 @@ body {
     font-size: 0.85rem;
     font-weight: 500;
     transition: var(--transition);
+    margin-left: auto; /* Ha nincs badge (pl. DatapackHUB), a link akkor is a jobb szélre kerül */
 }
 
 .project-link:hover {
