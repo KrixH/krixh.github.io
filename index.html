@@ -9,28 +9,22 @@
     <meta property="og:title" content="theHUB | @krixh99">
     <meta property="og:url" content="https://krixh.github.io/">
     <meta property="og:description" content="Welcome to THE HUB – Welcome to my digital space 🚀.">
-    <meta name="theme-color" content="#0a0c10">
-    <meta name="msapplication-navbutton-color" content="#0a0c10">
+    <meta name="theme-color" content="#06080a">
+    <meta name="msapplication-navbutton-color" content="#06080a">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    
-    <!-- CSS -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">   
     <link rel="stylesheet" href="css/style.css">
-    
-    <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
-    <!-- Google Fonts: Inter & Space Grotesk -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="https://www.freeiconspng.com/thumbs/minecraft-server-icon/minecraft-server-icon-4.png">
 </head>
 <body>
+    <canvas id="particleCanvas"></canvas>
     <div class="bg-glow"></div>
     
     <div class="container">
         <header class="header">
-            <span class="badge-greeting">✦ Üdv itthon ✦</span>
+            <span class="badge-greeting">✦ Irányítóközpont ✦</span>
             <h1 class="glow-text">the<span class="accent">HUB</span></h1>
             <p class="subtitle">Welcome to my digital space 🚀</p>
         </header>
@@ -66,61 +60,75 @@
             </a>
         </nav>
 
-        <!-- PROJEKTEK GOMB -->
         <div class="projects-toggle-wrapper">
             <button id="toggleProjects" class="btn-projects" aria-expanded="false" aria-controls="projects">
-                <i class="fas fa-code"></i>
+                <i class="fa-solid fa-cubes-stacked"></i>
                 <span>Projektek</span>
                 <i class="fas fa-chevron-down icon-arrow"></i>
             </button>
         </div>
 
-        <!-- PROJEKTEK SZEKCIÓ -->
         <section id="projects" class="projects" aria-hidden="true">
             <div class="projects-grid">
                 <article class="project-card" data-index="0">
                     <div class="project-icon"><i class="fa-solid fa-gamepad"></i></div>
                     <div class="project-content">
+                        <div class="project-tags">
+                            <span class="tag tag-gaming"><i class="fas fa-gamepad"></i> Gaming</span>
+                            <span class="tag tag-featured"><i class="fas fa-star"></i> Kiemelt</span>
+                        </div>
                         <h3>GameHUB</h3>
                         <p>Interaktív játéklista modern dizájnnal.</p>
                         <div class="project-meta">
-                            <span class="badge badge-updated">Frissült</span>
+                            <span class="badge badge-updated"><i class="fas fa-sync-alt"></i> Frissült</span>
                             <a href="https://krixh.github.io/gamelist/" class="project-link" target="_blank" rel="noopener noreferrer">Megnézem →</a>
                         </div>
                     </div>
                 </article>
 
                 <article class="project-card" data-index="1">
-                    <div class="project-icon"><i class="fa-solid fa-rotate"></i></div>
+                    <div class="project-icon"><i class="fa-regular fa-clock"></i></div>
                     <div class="project-content">
+                        <div class="project-tags">
+                            <span class="tag tag-tool"><i class="fas fa-tools"></i> Eszköz</span>
+                            <span class="tag tag-new"><i class="fas fa-bolt"></i> Új</span>
+                        </div>
                         <h3>GTA Online Weekly Update Tracker</h3>
                         <p>A Grand Theft Auto Online csütörtöki bónuszok és a heti rotáció pontos élő visszaszámlálója a saját időzónádban.</p>
                         <div class="project-meta">
-                            <span class="badge badge-new">Új</span>
+                            <span class="badge badge-new"><i class="fas fa-bolt"></i> Új</span>
                             <a href="https://krixh.github.io/gtaotracker/" class="project-link" target="_blank" rel="noopener noreferrer">Megnézem →</a>
                         </div>
                     </div>
                 </article>
 
                 <article class="project-card" data-index="2">
-                    <div class="project-icon"><i class="fa-solid fa-cubes"></i></div>
+                    <div class="project-icon"><i class="fa-solid fa-cube"></i></div>
                     <div class="project-content">
+                        <div class="project-tags">
+                            <span class="tag tag-minecraft"><i class="fas fa-cube"></i> Minecraft</span>
+                            <span class="tag tag-collection"><i class="fas fa-folder"></i> Gyűjtemény</span>
+                        </div>
                         <h3>DatapackHUB</h3>
                         <p>Minecraft datapackok gyűjteménye.</p>
                         <div class="project-meta">
-                            <span class="badge">Gyűjtemény</span>
+                            <span class="badge"><i class="fas fa-archive"></i> Gyűjtemény</span>
                             <a href="https://krixh.github.io/datapacks/" class="project-link" target="_blank" rel="noopener noreferrer">Megnézem →</a>
                         </div>
                     </div>
                 </article>
 
-                <article class="project-card" data-index="2">
-                    <div class="project-icon"><i class="fa-solid fa-terminal"></i></div>
+                <article class="project-card" data-index="3">
+                    <div class="project-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
                     <div class="project-content">
+                        <div class="project-tags">
+                            <span class="tag tag-tool"><i class="fas fa-tools"></i> Eszköz</span>
+                            <span class="tag tag-soon"><i class="fas fa-hourglass-half"></i> Fejlesztés alatt</span>
+                        </div>
                         <h3>Mini Tools</h3>
                         <p>Kisebb hasznos webes eszközök.</p>
                         <div class="project-meta">
-                            <span class="badge badge-soon">Hamarosan</span>
+                            <span class="badge badge-soon"><i class="fas fa-hourglass-half"></i> Hamarosan</span>
                             <a href="#" class="project-link disabled">Előkészületben</a>
                         </div>
                     </div>
@@ -129,10 +137,32 @@
         </section>
     </div>
 
-    <!-- FOOTER -->
+    <button id="scrollTop" class="scroll-top" aria-label="Vissza a tetejére">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
     <footer class="site-footer">
-        <p>© <span id="year-range"></span> theHUB — KrixH99</p>
-        <span class="version-badge">v2.0.1</span>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="footer-logo">✦</span>
+                <span class="footer-name">created by — KrixH99</span>
+            </div>
+            <p class="footer-copy">
+                © <span id="year-range"></span>
+            </p>
+            <div class="footer-links">
+                <a href="https://github.com/KrixH" class="footer-link" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://x.com/intent/follow?screen_name=_KrixH_" class="footer-link" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://www.youtube.com/@KrixH99?sub_confirmation=1" class="footer-link" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+            <span class="version-badge">v2.1.0</span>
+        </div>
     </footer>
 
     <script src="scripts/script.js"></script>
