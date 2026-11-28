@@ -2,34 +2,58 @@
 <html lang="hu">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>500 | Szerverhiba</title>
     <meta name="robots" content="noindex">
     <meta name="author" content="KrixH99">
-    <meta property="og:title" content="theHUB | @krixh99" />
-    <meta property="og:url" content="https://krixh.github.io/" />
-    <meta property="og:description" content="Welcome to THE HUB!">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="hu_HU">
+    <meta property="og:title" content="theHUB | @krixh99">
+    <meta property="og:url" content="https://krixh.github.io/">
+    <meta property="og:description" content="Üdvözöllek a theHUB oldalon — KrixH99 digitális központja, projektjei és közösségi elérhetőségei.">
     <meta name="theme-color" content="#06080a">
     <meta name="msapplication-navbutton-color" content="#06080a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="stylesheet" href="css/error.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/x-icon" href="https://www.freeiconspng.com/thumbs/minecraft-server-icon/minecraft-server-icon-4.png">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306080a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='%2300e5ff'%3EH%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/css/error.css">
+    <script src="/scripts/seasonal-theme.js" defer></script>
+    <script src="/scripts/particles.js" defer></script>
 </head>
-<body>
-    <main class="error-main">
-        <div class="error-icon"><i class="fas fa-server"></i></div>
-        <div class="error-code">500</div>
-        <div class="error-title">Szerverhiba</div>
-        <div class="error-desc">
-            Valami elromlott a szerveren.<br>Próbáld meg később újra!
+<body class="error-page" data-season="default">
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <div class="error-wrapper">
+        <main class="error-main">
+            <div class="error-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+            </div>
+            <div class="error-code">500</div>
+            <h1 class="error-title">Szerverhiba</h1>
+            <p class="error-desc">
+                Valami elromlott a szerveren.<br>
+                Próbáld meg később újra!
+            </p>
+            <div class="error-actions">
+                <a href="https://krixh.github.io/" class="error-link">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    <span>Főoldal</span>
+                </a>
+            </div>
+            <span class="version-badge" data-version data-version-prefix="theHUB ">theHUB v2.4.0</span>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="footer-logo" aria-hidden="true">✦</span>
+                <span class="footer-name">Készítette — KrixH99</span>
+            </div>
+            <p class="footer-copy">© <span id="year-range" data-year-range>2021–2026</span></p>
+            <span class="version-badge" data-version>v2.4.0</span>
         </div>
-        <div class="error-actions">
-            <a href="https://krixh.github.io/" class="error-link"><i class="fas fa-home"></i> Főoldal</a>
-        </div>
-        <span class="version-badge">theHUB v2.1.0</span>
-    </main>
+    </footer>
 </body>
 </html>

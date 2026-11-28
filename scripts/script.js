@@ -1,273 +1,266 @@
-(function updateYear() {
-    const startYear = 2022;
-    const currentYear = new Date().getFullYear();
-    const yearEl = document.getElementById("year-range");
-    if (yearEl) {
-        yearEl.textContent = startYear === currentYear ? startYear : `${startYear}-${currentYear}`;
-    }
-})();
 
-(function setupProjects() {
-    const btn = document.getElementById("toggleProjects");
-    const section = document.getElementById("projects");
-    if (!btn || !section) return;
+(function () {
+    'use strict';
 
-    let isAnimating = false;
-    const cards = Array.from(document.querySelectorAll(".project-card"));
+    const ICONS = {
+        gamepad: '<line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/>',
+        clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+        box: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" x2="12" y1="22.08" y2="12"/>',
+        wand: '<path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.21 1.21 0 0 0 1.72 0L21.64 5.36a1.21 1.21 0 0 0 0-1.72Z"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/>',
+        code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+        globe: '<circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+        mapPinMinus: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/><path d="M9 10h6"/>'
+    };
 
-    const setButtonState = (disabled) => {
-        btn.disabled = disabled;
-        if (disabled) {
-            btn.style.opacity = "0.7";
-        } else {
-            btn.style.opacity = "1";
+    const PROJECTS = [
+        {
+            title: 'GameHUB',
+            description: 'Interaktív játéklista modern, letisztult megjelenéssel.',
+            icon: 'gamepad',
+            tags: [{ label: 'Játék', type: 'gaming' },{ label: 'Kiemelt', type: 'featured' }],
+            badge: [{ label: 'Frissült', type: 'updated' }],
+            url: 'https://krixh.github.io/gamelist/'
+        },
+        {
+            title: 'GTA Online Heti Frissítés Követő',
+            description: 'A Grand Theft Auto Online csütörtöki bónuszainak és heti rotációjának pontos, élő visszaszámlálója a saját időzónádban.',
+            icon: 'clock',
+            tags: [{ label: 'Eszköz', type: 'tool' }],
+            badge: [{ label: 'Eszköz', type: 'tool' }],
+            url: 'https://krixh.github.io/gtaotracker/'
+        },
+        {
+            title: 'DatapackHUB',
+            description: 'Saját készítésű és válogatott Minecraft adatcsomagok gyűjteménye.',
+            icon: 'box',
+            tags: [{ label: 'Minecraft', type: 'minecraft' },{ label: 'Gyűjtemény', type: 'collection' }],
+            badge: [{ label: 'Gyűjtemény', type: 'collection' }],
+            url: 'https://krixh.github.io/datapacks/'
+        },
+        {
+            title: 'SeeRPG LAB',
+            description: 'Esetleg amik hiányoznak a SeeRPGtools weboldalról..',
+            icon: 'https://krixh.github.io/seerpg-fishing/assets/logo.png',
+            tags: [{ label: 'Eszköz', type: 'tool' },{ label: 'Új', type: 'new' }],
+            badge: [{ label: 'Eszköz', type: 'tool' }],
+            url: 'https://krixh.github.io/seerpg-fishing/',
+        },
+        {
+            title: 'Mini Eszközök',
+            description: 'Kisebb, mindennapi használatra szánt hasznos webes segédeszközök.',
+            icon: 'wand',
+            tags: [{ label: 'Eszköz', type: 'tool' },{ label: 'Fejlesztés alatt', type: 'soon' }],
+            badge: [{ label: 'Hamarosan', type: 'soon' }],
+            url: null,
+            linkText: 'Előkészületben'
         }
-    };
 
-    const openProjects = () => {
-        if (isAnimating) return;
-        isAnimating = true;
-        setButtonState(true);
-        
-        section.style.display = "block";
-        section.style.opacity = "0";
-        section.style.transform = "translateY(20px) scale(0.98)";
-        section.style.transition = "opacity 0.5s ease, transform 0.5s ease";
-        
-        void section.offsetHeight;
-        
-        requestAnimationFrame(() => {
-            section.style.opacity = "1";
-            section.style.transform = "translateY(0) scale(1)";
+    ];
+
+    function buildProjectCard(project, index) {
+        const article = document.createElement('article');
+        article.className = 'project-card';
+        article.dataset.index = String(index);
+
+        const iconWrap = document.createElement('div');
+        iconWrap.className = 'project-icon';
+        iconWrap.setAttribute('aria-hidden', 'true');
+        const fallbackSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[project.fallbackIcon] || ICONS.code}</svg>`;
+
+        if (/^(https?:\/\/|\/|data:)/.test(project.icon || '')) {
+            const img = document.createElement('img');
+            img.src = project.icon;
+            img.alt = '';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            img.onerror = () => {
+                iconWrap.innerHTML = fallbackSvg;
+            };
+            iconWrap.appendChild(img);
+        } else {
+            const svgPath = ICONS[project.icon] || ICONS.code;
+            iconWrap.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${svgPath}</svg>`;
+        }
+
+        const content = document.createElement('div');
+        content.className = 'project-content';
+
+        const tagsWrap = document.createElement('div');
+        tagsWrap.className = 'project-tags';
+        (project.tags || []).forEach((tag) => {
+            const span = document.createElement('span');
+            span.className = tag.type ? `tag tag-${tag.type}` : 'tag';
+            span.textContent = tag.label;
+            tagsWrap.appendChild(span);
         });
-        
-        section.setAttribute("aria-hidden", "false");
-        btn.setAttribute("aria-expanded", "true");
-        
-        cards.forEach((card, idx) => {
-            setTimeout(() => {
-                card.classList.add("show");
-                if (idx === cards.length - 1) {
-                    setTimeout(() => {
-                        isAnimating = false;
-                        setButtonState(false);
-                    }, 300);
+
+        const heading = document.createElement('h2');
+        heading.textContent = project.title;
+
+        const desc = document.createElement('p');
+        desc.textContent = project.description;
+
+        const meta = document.createElement('div');
+        meta.className = 'project-meta';
+
+        (project.badge || []).forEach((badge) => {
+            const badgeSpan = document.createElement('span');
+            badgeSpan.className = badge.type ? `badge badge-${badge.type}` : 'badge';
+            badgeSpan.textContent = badge.label;
+            meta.appendChild(badgeSpan);
+        });
+
+        if (project.url) {
+            const link = document.createElement('a');
+            link.href = project.url;
+            link.className = 'project-link';
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = project.linkText || 'Megnézem →';
+            meta.appendChild(link);
+        } else {
+            const disabledLink = document.createElement('span');
+            disabledLink.className = 'project-link disabled';
+            disabledLink.setAttribute('aria-disabled', 'true');
+            disabledLink.textContent = project.linkText || 'Előkészületben';
+            meta.appendChild(disabledLink);
+        }
+
+        content.append(tagsWrap, heading, desc, meta);
+        article.append(iconWrap, content);
+        return article;
+    }
+
+    function renderProjects(grid) {
+        if (!grid) return [];
+        const fragment = document.createDocumentFragment();
+        const cards = PROJECTS.map((project, idx) => {
+            const card = buildProjectCard(project, idx);
+            fragment.appendChild(card);
+            return card;
+        });
+        grid.replaceChildren(fragment);
+        return cards;
+    }
+
+    function init() {
+        const btn = document.getElementById('toggleProjects');
+        const section = document.getElementById('projects');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        function syncUrlHash(isOpen) {
+            if (!window.history || !window.history.replaceState) return;
+            if (isOpen) {
+                if (window.location.hash !== '#projects') {
+                    window.history.replaceState(null, '', '#projects');
                 }
-            }, idx * 100);
-        });
-        
-        setTimeout(() => {
-            section.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 200);
-    };
+            } else if (window.location.hash === '#projects') {
+                window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+        }
 
-    const closeProjects = () => {
-        if (isAnimating) return;
-        isAnimating = true;
-        setButtonState(true);
-        
-        const reversedCards = [...cards].reverse();
-        reversedCards.forEach((card, idx) => {
-            setTimeout(() => {
-                card.classList.remove("show");
-                if (idx === reversedCards.length - 1) {
-                    setTimeout(() => {
-                        section.style.transition = "opacity 0.4s ease, transform 0.4s ease, max-height 0.4s ease, margin 0.4s ease";
-                        section.style.opacity = "0";
-                        section.style.transform = "translateY(20px) scale(0.96)";
-                        section.style.maxHeight = "0";
-                        section.style.margin = "0";
-                        section.style.overflow = "hidden";
-                        
-                        section.setAttribute("aria-hidden", "true");
-                        btn.setAttribute("aria-expanded", "false");
-                        
+        if (btn && section) {
+            const grid = section.querySelector('.projects-grid');
+            const cards = renderProjects(grid);
+            let isAnimating = false;
+
+            const openProjects = ({ instant = false, updateHash = true } = {}) => {
+                if (isAnimating && !instant) return;
+                section.hidden = false;
+                btn.setAttribute('aria-expanded', 'true');
+                if (updateHash) syncUrlHash(true);
+
+                if (reducedMotion.matches || instant || cards.length === 0) {
+                    section.classList.add('visible');
+                    cards.forEach((c) => c.classList.add('show'));
+                    if (instant) {
+                        requestAnimationFrame(() => {
+                            section.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+                        });
+                    }
+                    return;
+                }
+
+                isAnimating = true;
+                requestAnimationFrame(() => {
+                    section.classList.add('visible');
+                    cards.forEach((card, idx) => {
                         setTimeout(() => {
-                            section.style.display = "none";
-                            section.style.maxHeight = "";
-                            section.style.margin = "";
-                            section.style.overflow = "";
-                            section.style.opacity = "";
-                            section.style.transform = "";
-                            section.style.transition = "";
-                            isAnimating = false;
-                            setButtonState(false);
-                        }, 400);
-                    }, 150);
+                            card.classList.add('show');
+                            if (idx === cards.length - 1) isAnimating = false;
+                        }, idx * 80);
+                    });
+                    setTimeout(() => {
+                        section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 180);
+                });
+            };
+
+            const closeProjects = ({ updateHash = true } = {}) => {
+                if (isAnimating) return;
+                btn.setAttribute('aria-expanded', 'false');
+                if (updateHash) syncUrlHash(false);
+
+                if (reducedMotion.matches) {
+                    cards.forEach((c) => c.classList.remove('show'));
+                    section.classList.remove('visible');
+                    section.hidden = true;
+                    return;
                 }
-            }, idx * 70);
-        });
-        
-        if (cards.length === 0) {
-            section.style.transition = "opacity 0.4s ease, transform 0.4s ease, max-height 0.4s ease";
-            section.style.opacity = "0";
-            section.style.transform = "translateY(20px) scale(0.96)";
-            section.style.maxHeight = "0";
-            section.style.overflow = "hidden";
-            
-            section.setAttribute("aria-hidden", "true");
-            btn.setAttribute("aria-expanded", "false");
-            
-            setTimeout(() => {
-                section.style.display = "none";
-                section.style.maxHeight = "";
-                section.style.overflow = "";
-                section.style.opacity = "";
-                section.style.transform = "";
-                section.style.transition = "";
-                isAnimating = false;
-                setButtonState(false);
-            }, 400);
-        }
-    };
 
-    btn.addEventListener("click", () => {
-        if (section.classList.contains("visible") || section.style.display === "block") {
-            closeProjects();
-        } else {
-            openProjects();
-        }
-    });
+                isAnimating = true;
+                cards.forEach((card) => card.classList.remove('show'));
+                section.classList.remove('visible');
+                setTimeout(() => {
+                    section.hidden = true;
+                    isAnimating = false;
+                }, 320);
+            };
 
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && (section.classList.contains("visible") || section.style.display === "block")) {
-            closeProjects();
-        }
-    });
-    
-    cards.forEach(card => card.setAttribute("tabindex", "0"));
-})();
+            btn.addEventListener('click', () => {
+                const expanded = btn.getAttribute('aria-expanded') === 'true';
+                expanded ? closeProjects() : openProjects();
+            });
 
-(function setupParticles() {
-    const canvas = document.getElementById('particleCanvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-    const mouse = { x: null, y: null, radius: 150 };
-
-    function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
-    
-    class Particle {
-        constructor() {
-            this.x = Math.random() * canvas.width;
-            this.y = Math.random() * canvas.height;
-            this.vx = (Math.random() - 0.5) * 0.4;
-            this.vy = (Math.random() - 0.5) * 0.4;
-            this.radius = Math.random() * 2 + 1;
-            this.opacity = Math.random() * 0.5 + 0.2;
-        }
-        
-        update() {
-            this.x += this.vx;
-            this.y += this.vy;
-            
-            if (mouse.x !== null && mouse.y !== null) {
-                const dx = this.x - mouse.x;
-                const dy = this.y - mouse.y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < mouse.radius) {
-                    const force = (mouse.radius - dist) / mouse.radius;
-                    this.x += (dx / dist) * force * 2;
-                    this.y += (dy / dist) * force * 2;
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+                    closeProjects();
+                    btn.focus();
                 }
+            });
+
+            if (window.location.hash === '#projects') {
+                openProjects({ instant: true, updateHash: false });
             }
-            
-            if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-            if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-        }
-        
-        draw() {
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(0, 229, 255, ${this.opacity})`;
-            ctx.fill();
-            
-            ctx.shadowColor = 'rgba(0, 229, 255, 0.1)';
-            ctx.shadowBlur = 10;
-            ctx.fill();
-            ctx.shadowBlur = 0;
-        }
-    }
 
-    const particleCount = Math.min(100, Math.floor(window.innerWidth / 15));
-    for (let i = 0; i < particleCount; i++) {
-        particles.push(new Particle());
-    }
-
-    function drawLines() {
-        for (let i = 0; i < particles.length; i++) {
-            for (let j = i + 1; j < particles.length; j++) {
-                const dx = particles[i].x - particles[j].x;
-                const dy = particles[i].y - particles[j].y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                const maxDist = 150;
-                if (dist < maxDist) {
-                    const opacity = (1 - dist / maxDist) * 0.25;
-                    ctx.beginPath();
-                    ctx.moveTo(particles[i].x, particles[i].y);
-                    ctx.lineTo(particles[j].x, particles[j].y);
-                    ctx.strokeStyle = `rgba(0, 229, 255, ${opacity})`;
-                    ctx.lineWidth = 0.5;
-                    ctx.stroke();
+            window.addEventListener('hashchange', () => {
+                const expanded = btn.getAttribute('aria-expanded') === 'true';
+                if (window.location.hash === '#projects' && !expanded) {
+                    openProjects({ updateHash: false });
+                } else if (window.location.hash !== '#projects' && expanded) {
+                    closeProjects({ updateHash: false });
                 }
-            }
+            });
+        }
+
+        const scrollTopBtn = document.getElementById('scrollTop');
+        if (scrollTopBtn) {
+            window.addEventListener('scroll', () => {
+                scrollTopBtn.classList.toggle('visible', window.scrollY > 360);
+            }, { passive: true });
+
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: reducedMotion.matches ? 'auto' : 'smooth'
+                });
+            });
         }
     }
 
-    function animate() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => { p.update(); p.draw(); });
-        drawLines();
-        requestAnimationFrame(animate);
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
     }
-
-    window.addEventListener('mousemove', (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-    });
-    
-    window.addEventListener('mouseleave', () => {
-        mouse.x = null;
-        mouse.y = null;
-    });
-
-    window.addEventListener('touchmove', (e) => {
-        const touch = e.touches[0];
-        if (touch) {
-            mouse.x = touch.clientX;
-            mouse.y = touch.clientY;
-        }
-    });
-    
-    window.addEventListener('touchend', () => {
-        mouse.x = null;
-        mouse.y = null;
-    });
-
-    animate();
-})();
-
-(function setupScrollTop() {
-    const btn = document.getElementById('scrollTop');
-    if (!btn) return;
-
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 400) {
-            btn.classList.add('visible');
-        } else {
-            btn.classList.remove('visible');
-        }
-    });
-
-    btn.addEventListener('click', () => {
-        window.scrollTo({ 
-            top: 0, 
-            behavior: 'smooth' 
-        });
-    });
 })();

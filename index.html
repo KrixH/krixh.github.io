@@ -4,167 +4,161 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>theHUB | KrixH99</title>
-    <meta name="description" content="Welcome to theHUB – Welcome to my digital space 🚀.">
+    <meta name="description" content="Üdvözöllek a theHUB oldalon — KrixH99 digitális központja, projektjei és közösségi elérhetőségei.">
     <meta name="author" content="KrixH99">
+    <link rel="canonical" href="https://krixh.github.io/">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://krixh.github.io/#website",
+                "url": "https://krixh.github.io/",
+                "name": "theHUB",
+                "description": "Üdvözöllek a theHUB oldalon — KrixH99 digitális központja, projektjei és közösségi elérhetőségei.",
+                "inLanguage": "hu-HU",
+                "publisher": {
+                    "@id": "https://krixh.github.io/#person"
+                }
+            },
+            {
+                "@type": "Person",
+                "@id": "https://krixh.github.io/#person",
+                "name": "KrixH99",
+                "alternateName": "@krixh99",
+                "url": "https://krixh.github.io/",
+                "image": "https://krixh.github.io/assets/og-card.png",
+                "sameAs": [
+                    "https://github.com/KrixH",
+                    "https://steamcommunity.com/id/KrixH99/",
+                    "https://x.com/_KrixH_",
+                    "https://www.instagram.com/kriszh99/",
+                    "https://www.youtube.com/@KrixH99",
+                    "https://www.twitch.tv/KriszH99",
+                    "https://kick.com/krixh99"
+                ]
+            }
+        ]
+    }
+    </script>
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="hu_HU">
+    <meta property="og:site_name" content="theHUB">
     <meta property="og:title" content="theHUB | @krixh99">
     <meta property="og:url" content="https://krixh.github.io/">
-    <meta property="og:description" content="Welcome to THE HUB – Welcome to my digital space 🚀.">
+    <meta property="og:description" content="Üdvözöllek a theHUB oldalon — KrixH99 digitális központja, projektjei és közösségi elérhetőségei.">
+    <meta property="og:image" content="https://krixh.github.io/assets/og-card.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="theHUB — KrixH99 digitális irányítóközpontja">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="theHUB | @krixh99">
+    <meta name="twitter:description" content="Üdvözöllek a theHUB oldalon — KrixH99 digitális központja, projektjei és közösségi elérhetőségei.">
+    <meta name="twitter:image" content="https://krixh.github.io/assets/og-card.png">
+
     <meta name="theme-color" content="#06080a">
     <meta name="msapplication-navbutton-color" content="#06080a">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">   
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/x-icon" href="https://www.freeiconspng.com/thumbs/minecraft-server-icon/minecraft-server-icon-4.png">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306080a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='%2300e5ff'%3EH%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/scripts/seasonal-theme.js"></script>
+    <script src="/scripts/particles.js" defer></script>
+    <script src="/scripts/script.js" defer></script>
 </head>
 <body>
-    <canvas id="particleCanvas"></canvas>
-    <div class="bg-glow"></div>
-    
-    <div class="container">
+    <a href="#main-content" class="skip-link">Ugrás a tartalomhoz</a>
+
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <main id="main-content" class="container">
         <header class="header">
-            <span class="badge-greeting">✦ Irányítóközpont ✦</span>
+            <span class="badge-greeting" data-seasonal-greeting>✦ Irányítóközpont ✦</span>
             <h1 class="glow-text">the<span class="accent">HUB</span></h1>
-            <p class="subtitle">Welcome to my digital space 🚀</p>
+            <p class="subtitle">Üdvözöllek a digitális teremen 🚀</p>
         </header>
 
-        <nav class="social-grid" aria-label="Social media linkek">
-            <a href="https://github.com/KrixH" class="social-link" target="_blank" rel="noopener noreferrer" data-tooltip="GitHub">
-                <i class="fab fa-github"></i>
+        <nav class="social-grid" aria-label="Közösségi média linkek">
+            <a href="https://github.com/KrixH" class="social-link" target="_blank" rel="noopener noreferrer" data-platform="github" data-tooltip="GitHub profil" aria-label="GitHub profil (új lapon nyílik)">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
                 <span>GitHub</span>
             </a>
-            <a href="https://steamcommunity.com/id/KrixH99/" class="social-link" target="_blank" rel="noopener noreferrer" data-tooltip="Steam">
-                <i class="fab fa-steam"></i>
+            <a href="https://steamcommunity.com/id/KrixH99/" class="social-link" target="_blank" rel="noopener noreferrer" data-platform="steam" data-tooltip="Steam profil" aria-label="Steam profil (új lapon nyílik)">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-9.95 9.04l5.35 2.21a2.83 2.83 0 0 1 1.6-.49l2.4-3.48v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.42 2.44a2.84 2.84 0 0 1-5.63.48l-3.83-1.58A10 10 0 1 0 12 2Zm-3.16 14.9-1.23-.51a2.13 2.13 0 1 0 3.92-1.56l1.27.52a1.56 1.56 0 1 1-1.19 2.89l-2.77-1.34Zm6.34-5.14a2.52 2.52 0 1 0 0-5.04 2.52 2.52 0 0 0 0 5.04Zm0-4.1a1.58 1.58 0 1 1 0 3.16 1.58 1.58 0 0 1 0-3.16Z"/></svg>
                 <span>Steam</span>
             </a>
-            <a href="https://x.com/intent/follow?screen_name=_KrixH_" class="social-link" target="_blank" rel="noopener noreferrer" data-tooltip="X (Twitter)">
-                <i class="fab fa-twitter"></i>
+            <a href="https://x.com/intent/follow?screen_name=_KrixH_" class="social-link" target="_blank" rel="noopener noreferrer" data-platform="twitter" data-tooltip="X (Twitter) követés" aria-label="X (Twitter) profil (új lapon nyílik)">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                 <span>X</span>
             </a>
-            <a href="https://www.instagram.com/kriszh99/" class="social-link" target="_blank" rel="noopener noreferrer" data-tooltip="Instagram">
-                <i class="fab fa-instagram"></i>
+            <a href="https://www.instagram.com/kriszh99/" class="social-link" target="_blank" rel="noopener noreferrer" data-platform="instagram" data-tooltip="Instagram oldal" aria-label="Instagram profil (új lapon nyílik)">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
                 <span>Instagram</span>
             </a>
-            <a href="https://www.youtube.com/@KrixH99?sub_confirmation=1" class="social-link" target="_blank" rel="noopener noreferrer" data-tooltip="YouTube">
-                <i class="fab fa-youtube"></i>
+            <a href="https://www.youtube.com/@KrixH99?sub_confirmation=1" class="social-link" target="_blank" rel="noopener noreferrer" data-platform="youtube" data-tooltip="YouTube csatorna" aria-label="YouTube csatorna (új lapon nyílik)">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg>
                 <span>YouTube</span>
             </a>
-            <a href="https://www.twitch.tv/KriszH99" class="social-link" target="_blank" rel="noopener noreferrer" data-tooltip="Twitch">
-                <i class="fab fa-twitch"></i>
+            <a href="https://www.twitch.tv/KriszH99" class="social-link" target="_blank" rel="noopener noreferrer" data-platform="twitch" data-tooltip="Twitch közvetítések" aria-label="Twitch csatorna (új lapon nyílik)">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.27 2 2 6.27v14.46h5.18V23l2.91-2.27h4.21L22 13.04V2H4.27Zm15.46 10.18-3.55 3.55h-5.45l-2.91 2.91v-2.91H4.55V4.27h15.18v7.91Zm-3.55-4.64v5.18h-2.18V7.54h2.18Zm-5.45 0v5.18H8.55V7.54h2.18Z"/></svg>
                 <span>Twitch</span>
             </a>
-            <a href="https://kick.com/krixh99" class="social-link" target="_blank" rel="noopener noreferrer" data-tooltip="Kick">
-                <i class="fab fa-kickstarter-k"></i>
+            <a href="https://kick.com/krixh99" class="social-link" target="_blank" rel="noopener noreferrer" data-platform="kick" data-tooltip="Kick csatorna" aria-label="Kick csatorna (új lapon nyílik)">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 2h6v6h3V5h3V2h6v6h-3v3h-3v2h3v3h3v6h-6v-3h-3v-3H9v6H3V2Z"/></svg>
                 <span>Kick</span>
             </a>
         </nav>
 
         <div class="projects-toggle-wrapper">
-            <button id="toggleProjects" class="btn-projects" aria-expanded="false" aria-controls="projects">
-                <i class="fa-solid fa-cubes-stacked"></i>
+            <button id="toggleProjects" type="button" class="btn-projects" aria-expanded="false" aria-controls="projects">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
                 <span>Projektek</span>
-                <i class="fas fa-chevron-down icon-arrow"></i>
+                <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
             </button>
         </div>
 
-        <section id="projects" class="projects" aria-hidden="true">
-            <div class="projects-grid">
-                <article class="project-card" data-index="0">
-                    <div class="project-icon"><i class="fa-solid fa-gamepad"></i></div>
-                    <div class="project-content">
-                        <div class="project-tags">
-                            <span class="tag tag-gaming"><i class="fas fa-gamepad"></i> Gaming</span>
-                            <span class="tag tag-featured"><i class="fas fa-star"></i> Kiemelt</span>
-                        </div>
-                        <h3>GameHUB</h3>
-                        <p>Interaktív játéklista modern dizájnnal.</p>
-                        <div class="project-meta">
-                            <span class="badge badge-updated"><i class="fas fa-sync-alt"></i> Frissült</span>
-                            <a href="https://krixh.github.io/gamelist/" class="project-link" target="_blank" rel="noopener noreferrer">Megnézem →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card" data-index="1">
-                    <div class="project-icon"><i class="fa-regular fa-clock"></i></div>
-                    <div class="project-content">
-                        <div class="project-tags">
-                            <span class="tag tag-tool"><i class="fas fa-tools"></i> Eszköz</span>
-                            <span class="tag tag-new"><i class="fas fa-bolt"></i> Új</span>
-                        </div>
-                        <h3>GTA Online Weekly Update Tracker</h3>
-                        <p>A Grand Theft Auto Online csütörtöki bónuszok és a heti rotáció pontos élő visszaszámlálója a saját időzónádban.</p>
-                        <div class="project-meta">
-                            <span class="badge badge-new"><i class="fas fa-bolt"></i> Új</span>
-                            <a href="https://krixh.github.io/gtaotracker/" class="project-link" target="_blank" rel="noopener noreferrer">Megnézem →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card" data-index="2">
-                    <div class="project-icon"><i class="fa-solid fa-cube"></i></div>
-                    <div class="project-content">
-                        <div class="project-tags">
-                            <span class="tag tag-minecraft"><i class="fas fa-cube"></i> Minecraft</span>
-                            <span class="tag tag-collection"><i class="fas fa-folder"></i> Gyűjtemény</span>
-                        </div>
-                        <h3>DatapackHUB</h3>
-                        <p>Minecraft datapackok gyűjteménye.</p>
-                        <div class="project-meta">
-                            <span class="badge"><i class="fas fa-archive"></i> Gyűjtemény</span>
-                            <a href="https://krixh.github.io/datapacks/" class="project-link" target="_blank" rel="noopener noreferrer">Megnézem →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card" data-index="3">
-                    <div class="project-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                    <div class="project-content">
-                        <div class="project-tags">
-                            <span class="tag tag-tool"><i class="fas fa-tools"></i> Eszköz</span>
-                            <span class="tag tag-soon"><i class="fas fa-hourglass-half"></i> Fejlesztés alatt</span>
-                        </div>
-                        <h3>Mini Tools</h3>
-                        <p>Kisebb hasznos webes eszközök.</p>
-                        <div class="project-meta">
-                            <span class="badge badge-soon"><i class="fas fa-hourglass-half"></i> Hamarosan</span>
-                            <a href="#" class="project-link disabled">Előkészületben</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
+        <section id="projects" class="projects" aria-label="Projektek listája" hidden>
+            <div class="projects-grid"></div>
         </section>
-    </div>
+    </main>
 
-    <button id="scrollTop" class="scroll-top" aria-label="Vissza a tetejére">
-        <i class="fas fa-arrow-up"></i>
+    <button id="scrollTop" type="button" class="scroll-top" aria-label="Vissza az oldal tetejére">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
     </button>
 
     <footer class="site-footer">
         <div class="footer-content">
             <div class="footer-brand">
-                <span class="footer-logo">✦</span>
-                <span class="footer-name">created by — KrixH99</span>
+                <span class="footer-logo" aria-hidden="true">✦</span>
+                <span class="footer-name">Készítette — KrixH99</span>
             </div>
             <p class="footer-copy">
-                © <span id="year-range"></span>
+                © <span id="year-range" data-year-range>2021–2026</span>
             </p>
             <div class="footer-links">
-                <a href="https://github.com/KrixH" class="footer-link" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-github"></i>
+                <a href="https://github.com/KrixH" class="footer-link" target="_blank" rel="noopener noreferrer" data-platform="github" aria-label="GitHub (új lapon nyílik)">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
                 </a>
-                <a href="https://x.com/intent/follow?screen_name=_KrixH_" class="footer-link" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-twitter"></i>
+                <a href="https://x.com/intent/follow?screen_name=_KrixH_" class="footer-link" target="_blank" rel="noopener noreferrer" data-platform="twitter" aria-label="X / Twitter (új lapon nyílik)">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                 </a>
-                <a href="https://www.youtube.com/@KrixH99?sub_confirmation=1" class="footer-link" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-youtube"></i>
+                <a href="https://www.youtube.com/@KrixH99?sub_confirmation=1" class="footer-link" target="_blank" rel="noopener noreferrer" data-platform="youtube" aria-label="YouTube (új lapon nyílik)">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg>
                 </a>
             </div>
-            <span class="version-badge">v2.1.0</span>
+            <span class="version-badge">v2.1.1a</span>
         </div>
     </footer>
-
-    <script src="scripts/script.js"></script>
 </body>
 </html>
